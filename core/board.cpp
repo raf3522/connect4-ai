@@ -14,29 +14,34 @@ Board::Board(){
 
 bool Board::fallPiece(int col){
 
-    if(nowGameState != gameState::PLAY) return false;
-    if(col >= Col || col < 0) return false;
+    if(!checkFall(col)) return false; //おけるのか判定
 
     int row = colStack[col];
-    if(row >= Row) {
-        return false;
-    }else{
-        board[row][col] = nowPlayer;
-        colStack[col]++;
-        cntPiece++;
 
-        //勝利判定
-        if(checkWin(row, col)) return true;
-        else if(cntPiece == Row * Col) {
-            nowGameState = gameState::DRAW;
-            return true;
-        }
+    board[row][col] = nowPlayer;
+    colStack[col]++;
+    cntPiece++;
 
-        //手番交代
-        if(nowPlayer == boardState::PLAYER1) nowPlayer = boardState::PLAYER2;
-        else nowPlayer = boardState::PLAYER1;
+    //勝利判定
+    if(checkWin(row, col)) return true;
+    else if(cntPiece == Row * Col) {
+        nowGameState = gameState::DRAW;
         return true;
     }
+
+    //手番交代
+    if(nowPlayer == boardState::PLAYER1) nowPlayer = boardState::PLAYER2;
+    else nowPlayer = boardState::PLAYER1;
+    return true;
+}
+
+bool Board::checkFall(int col){
+
+    if(nowGameState != gameState::PLAY) return false;
+    if(col >= Col || col < 0) return false; 
+    int row = colStack[col];
+    if(row >= Row) return false;
+    return true;
 }
 
 bool Board::checkWin(int row, int col){

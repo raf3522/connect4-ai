@@ -6,6 +6,7 @@ enum gameState{PLAY, P1WIN, P2WIN, DRAW}; //ゲーム状態を管理に利用
 const static int Row = 6, Col = 7; //6行，7列の盤面
 
 class Board{
+
     private:
         std::vector<std::vector<boardState>> board;
         int cntPiece;//引き分け判定の為に利用
@@ -17,6 +18,7 @@ class Board{
     public:
         Board();
         bool fallPiece(int col); //おけない場合はfalse返す
+        bool checkFall(int col); //実際には置かず判定のみ行う
         boardState getPiece(int row, int col); //特定の位置の状態を確認
         gameState getNowState(); //現在のゲーム状態の確認
         boardState getNowPlayer(); //手番のプレイヤーを確認
