@@ -1,4 +1,5 @@
 #include "../core/board.hpp"
+#include "../core/ai.hpp"
 #include <iostream>
 using namespace std;
 
@@ -7,16 +8,24 @@ void paintBoard(Board board);
 int main() {
 
     Board board;
+    GameAi ai;
     while(board.getNowState() == gameState::PLAY){
 
         boardState np = board.getNowPlayer();
-        if(np == boardState::PLAYER1) cout << "Player1のターンです．\n";
-        else cout << "Player2のターンです．\n";
-
         cout << "現在の状態です．\n";
         paintBoard(board);
-        cout << "何列目に落としますか？\n";
-        int col; cin >> col;
+
+        int col;
+        if(np == boardState::PLAYER1) {
+            cout << "Player1のターンです．\n";
+            cout << "何列目に落としますか？(0~6)\n";
+            cin >> col;
+        }else {
+            cout << "AIのターンです．\n";
+            col = ai.random(board);
+            cout << "AIは" << col <<"列に置きました．\n";
+        }
+
         if(!board.fallPiece(col)) cout << "その列にはおけません．\n";
     }
 
