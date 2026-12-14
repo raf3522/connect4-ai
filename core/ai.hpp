@@ -15,5 +15,5 @@ class GameAi {
 
     public:
         GameAi(aiLevel l);
-        int thinking(Board board); //レベルに応じて思考法を選択
+        int thinking(Board board); //レベルに応じて上記の思考法からいずれかを呼び出す
 };

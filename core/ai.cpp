@@ -35,6 +35,7 @@ int GameAi::greedy(Board board) {
 
     boardState nowP = board.getNowPlayer();
     vector<pair<Board, int>> nextBoard;
+    //落とせる列をすべて保存，勝ち確定ならその列を即座に返す
     for(int i = 0; i < Col; i++) {
         if(board.checkFall(i)) {
             Board nb = board;
@@ -48,9 +49,10 @@ int GameAi::greedy(Board board) {
     int sz = nextBoard.size();
     if(sz == 0) return -1;
 
-    vector<int> pickCol;
+    vector<int> pickCol; //打っても安全な列のみを保存
     for(auto nb : nextBoard) {
         if(nb.first.getNowState() == gameState::DRAW) pickCol.push_back(nb.second);
+        //1手打った後の盤面のうち，敵が勝利しうる盤面を選択肢から排除
         bool enemyWin = false, nbCanFall = false;
         for(int i = 0; i < Col; i++) {
             if(nb.first.checkFall(i)) {
@@ -69,6 +71,6 @@ int GameAi::greedy(Board board) {
     else {
         uniform_int_distribution<int> dist(0, sz - 1);
         int value = dist(mt);
-        return pickCol[value];   
+        return pickCol[value]; //安全な列の中からランダムに選択  
     }
 }
