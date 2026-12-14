@@ -35,7 +35,7 @@ bool Board::fallPiece(int col){
     return true;
 }
 
-bool Board::checkFall(int col){
+bool Board::checkFall(int col)const{
 
     if(nowGameState != gameState::PLAY) return false;
     if(col >= Col || col < 0) return false; 
@@ -95,18 +95,18 @@ bool Board::checkWin(int row, int col){
 
 }
 
-boardState Board::getPiece(int row, int col){
+boardState Board::getPiece(int row, int col)const{
     return board[row][col];
 }
 
-gameState Board::getNowState(){
+gameState Board::getNowState()const{
     return nowGameState;
 }
 
-boardState Board::getNowPlayer(){
+boardState Board::getNowPlayer()const{
     return nowPlayer;
 }
 
-int Board::getColStack(int col) {
+int Board::getColStack(int col)const {
     return colStack[col];
 }

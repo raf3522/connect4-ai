@@ -3,7 +3,7 @@
 #include <iostream>
 using namespace std;
 
-void paintBoard(Board board);
+void paintBoard(const Board &board);
 
 int main() {
 
@@ -36,7 +36,7 @@ int main() {
     else if(gs == gameState::P2WIN) cout << "Player2 Win!\n";
 }
 
-void paintBoard(Board board) {
+void paintBoard(const Board &board) {
 
     for(int i = Row - 1; i >= 0; i--){
         for(int j = 0; j < Col; j++){

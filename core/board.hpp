@@ -18,9 +18,9 @@ class Board{
     public:
         Board();
         bool fallPiece(int col); //おけない場合はfalse返す
-        bool checkFall(int col); //実際には置かず判定のみ行う
-        boardState getPiece(int row, int col); //特定の位置の状態を確認
-        gameState getNowState(); //現在のゲーム状態の確認
-        boardState getNowPlayer(); //手番のプレイヤーを確認
-        int getColStack(int col);
+        bool checkFall(int col)const; //実際には置かず判定のみ行う
+        boardState getPiece(int row, int col)const; //特定の位置の状態を確認
+        gameState getNowState()const; //現在のゲーム状態の確認
+        boardState getNowPlayer()const; //手番のプレイヤーを確認
+        int getColStack(int col)const;
 };

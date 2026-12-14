@@ -9,11 +9,11 @@ class GameAi {
     private:
         std::mt19937 mt;
         aiLevel Lvl;
-        int random(Board board); //ランダムに選択
-        int greedy(Board board); //1手先の最善手を選択
-        int minimax(Board board); //ミニマックス法で選択
+        int random(const Board &board); //ランダムに選択
+        int greedy(const Board &board); //1手先の最善手を選択
+        int minimax(const Board &board); //ミニマックス法で選択
 
     public:
         GameAi(aiLevel l);
-        int thinking(Board board); //レベルに応じて上記の思考法からいずれかを呼び出す
+        int thinking(const Board &board); //レベルに応じて上記の思考法からいずれかを呼び出す
 };

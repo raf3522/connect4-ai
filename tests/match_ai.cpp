@@ -24,7 +24,10 @@ void test(int N, aiLevel l1, aiLevel l2) {
             int col;
             if(np == boardState::PLAYER1) col = ai1.thinking(board);
             else col = ai2.thinking(board);
-            if(!board.fallPiece(col)) cout << "error";
+            if(!board.fallPiece(col)) {
+                cout << "error";
+                return;
+            }
         }
         gameState gs = board.getNowState();
         if(gs == gameState::DRAW) rep[0]++;

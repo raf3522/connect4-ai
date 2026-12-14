@@ -10,14 +10,14 @@ GameAi::GameAi(aiLevel l) {
     Lvl = l;
 }
 
-int GameAi::thinking(Board board) {
+int GameAi::thinking(const Board &board) {
 
     if(Lvl == aiLevel::RANDOM) return random(board);
     else if(Lvl == aiLevel::GREEDY) return greedy(board);
     else return -1;
 }
 
-int GameAi::random(Board board){
+int GameAi::random(const Board &board){
 
     vector<int> canFall;
     //落とせる列はどこでいくつあるのか調べる
@@ -31,7 +31,7 @@ int GameAi::random(Board board){
     return canFall[value];
 }
 
-int GameAi::greedy(Board board) {
+int GameAi::greedy(const Board &board) {
 
     boardState nowP = board.getNowPlayer();
     vector<pair<Board, int>> nextBoard;
