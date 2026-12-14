@@ -22,3 +22,45 @@ int GameAi::random(Board board){
     int value = dist(mt);
     return canFall[value];
 }
+
+int GameAi::greedy(Board board) {
+
+    boardState nowP = board.getNowPlayer();
+    vector<pair<Board, int>> nextBoard;
+    for(int i = 0; i < Col; i++) {
+        if(board.checkFall(i)) {
+            Board nb = board;
+            nb.fallPiece(i);
+            bool cw = (nowP == boardState::PLAYER1 && nb.getNowState() == gameState::P1WIN) || (nowP == boardState::PLAYER2 && nb.getNowState() == gameState::P2WIN);
+            if(cw) return i;
+            nextBoard.push_back({nb, i});
+        }
+    }
+
+    int sz = nextBoard.size();
+    if(sz == 0) return -1;
+
+    vector<int> pickCol;
+    for(auto nb : nextBoard) {
+        if(nb.first.getNowState() == gameState::DRAW) pickCol.push_back(nb.second);
+        bool enemyWin = false, nbCanFall = false;
+        for(int i = 0; i < Col; i++) {
+            if(nb.first.checkFall(i)) {
+                nbCanFall = true;
+                Board nnb = nb.first;
+                nnb.fallPiece(i);
+                bool cw = (nowP == boardState::PLAYER1 && nnb.getNowState() == gameState::P2WIN) || (nowP == boardState::PLAYER2 && nnb.getNowState() == gameState::P1WIN);
+                if(cw) enemyWin = true;
+            }
+        }
+        if(!enemyWin && nbCanFall) pickCol.push_back(nb.second);
+    }
+
+    sz = pickCol.size();
+    if(sz == 0) return random(board);
+    else {
+        uniform_int_distribution<int> dist(0, sz - 1);
+        int value = dist(mt);
+        return pickCol[value];   
+    }
+}

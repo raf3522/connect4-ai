@@ -22,7 +22,7 @@ int main() {
             cin >> col;
         }else {
             cout << "AIのターンです．\n";
-            col = ai.random(board);
+            col = ai.greedy(board);
             cout << "AIは" << col <<"列に置きました．\n";
         }
 

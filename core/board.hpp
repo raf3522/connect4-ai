@@ -22,4 +22,5 @@ class Board{
         boardState getPiece(int row, int col); //特定の位置の状態を確認
         gameState getNowState(); //現在のゲーム状態の確認
         boardState getNowPlayer(); //手番のプレイヤーを確認
+        int getColStack(int col);
 };

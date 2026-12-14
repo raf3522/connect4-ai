@@ -106,3 +106,7 @@ gameState Board::getNowState(){
 boardState Board::getNowPlayer(){
     return nowPlayer;
 }
+
+int Board::getColStack(int col) {
+    return colStack[col];
+}
