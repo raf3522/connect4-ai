@@ -3,10 +3,18 @@
 #include <vector>
 using namespace std;
 
-GameAi::GameAi() {
+GameAi::GameAi(aiLevel l) {
  
     random_device rd;
     mt.seed(rd());
+    Lvl = l;
+}
+
+int GameAi::thinking(Board board) {
+
+    if(Lvl == aiLevel::RANDOM) return random(board);
+    else if(Lvl == aiLevel::GREEDY) return greedy(board);
+    else return -1;
 }
 
 int GameAi::random(Board board){

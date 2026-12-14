@@ -8,7 +8,7 @@ void paintBoard(Board board);
 int main() {
 
     Board board;
-    GameAi ai;
+    GameAi ai(aiLevel::GREEDY);
     while(board.getNowState() == gameState::PLAY){
 
         boardState np = board.getNowPlayer();
@@ -22,7 +22,7 @@ int main() {
             cin >> col;
         }else {
             cout << "AIのターンです．\n";
-            col = ai.greedy(board);
+            col = ai.thinking(board);
             cout << "AIは" << col <<"列に置きました．\n";
         }
 

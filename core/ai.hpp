@@ -2,13 +2,18 @@
 #include "board.hpp"
 #include <random>
 
+enum aiLevel{RANDOM, GREEDY, MINIMAX, ALPHABETA};
+
 class GameAi {
 
     private:
         std::mt19937 mt;
-
-    public:
-        GameAi();
+        aiLevel Lvl;
         int random(Board board); //ランダムに選択
         int greedy(Board board); //1手先の最善手を選択
+        int minimax(Board board); //ミニマックス法で選択
+
+    public:
+        GameAi(aiLevel l);
+        int thinking(Board board); //レベルに応じて思考法を選択
 };
