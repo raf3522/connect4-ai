@@ -14,7 +14,7 @@ class GameAi {
         int greedy(const Board &board); //1手先の最善手を選択
         int minimax(const Board &board); //ミニマックス法で選択
         int scoringBoard(const Board &board, boardState playerNumber); //渡された盤面に点数をつける
-        int scoreDepth(const Board &board, boardState playerNumber, int d);
+        int scoreDepth(const Board &board, boardState playerNumber, int d); //決められた深さまで探索
 
     public:
         GameAi(aiLevel l);

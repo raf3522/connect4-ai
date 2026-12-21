@@ -172,9 +172,9 @@ int GameAi::scoringBoard(const Board &board, boardState playerNumber) {
 
 int GameAi::scoreDepth(const Board &board, boardState playerNumber, int d) {
 
-    if(d == 0 || board.getNowState() != gameState::PLAY) return scoringBoard(board, playerNumber);
+    if(d == 0 || board.getNowState() != gameState::PLAY) return scoringBoard(board, playerNumber); //任意の深さに到達かゲーム状態が終了しているのなら現状のボードを点数計算し返す．
     boardState np = board.getNowPlayer();
-    vector<pair<Board, int>> nextBoard;
+    vector<pair<Board, int>> nextBoard; //次選択できる盤面を保存
     for(int i = 0; i < Col; i++) {
         if(board.checkFall(i)) {
             Board nb = board;
@@ -183,9 +183,11 @@ int GameAi::scoreDepth(const Board &board, boardState playerNumber, int d) {
         }
     }
 
+    if(nextBoard.empty()) return -1; //おけないのならエラー
+
     int score;
-    if(playerNumber == np) score = -1000000;
-    else score = 1000000;
+    if(playerNumber == np) score = -1e9;
+    else score = 1e9;
     int col = -1;
     for(auto nb : nextBoard) {
         int s = scoreDepth(nb.first, playerNumber, d - 1);
@@ -194,10 +196,7 @@ int GameAi::scoreDepth(const Board &board, boardState playerNumber, int d) {
             col = nb.second;
         }
     }
-    if(col == -1) return scoringBoard(board, np);
-    else return score;
-
-    return -1; //エラー検知
+    return score;
 }
 
 int GameAi::minimax(const Board &board) {
@@ -211,8 +210,10 @@ int GameAi::minimax(const Board &board) {
             nextBoard.push_back({nb, i});
         }
     } 
+
+    if(nextBoard.empty()) return -1;
     
-    int score = -1000000;
+    int score = -1e9;
     int col = -1;
     boardState pn = board.getNowPlayer();
     for(auto nb : nextBoard) {

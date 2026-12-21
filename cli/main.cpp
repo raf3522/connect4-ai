@@ -17,13 +17,13 @@ int main() {
 
         int col;
         if(np == boardState::PLAYER1) {
-            cout << "Player1のターンです．\n";
-            cout << "何列目に落としますか？(0~6)\n";
-            cin >> col;
+            cout << "あなたのターンです．\n";
+            cout << "何列目に落としますか？(1~7)\n";
+            cin >> col; col--;
         }else {
             cout << "AIのターンです．\n";
             col = ai.thinking(board);
-            cout << "AIは" << col <<"列に置きました．\n";
+            cout << "AIは" << col + 1 <<"列目に置きました．\n";
         }
 
         if(!board.fallPiece(col)) cout << "その列にはおけません．\n";
@@ -44,8 +44,11 @@ void paintBoard(const Board &board) {
             if(bs == boardState::EMPTY) cout << '0';
             else if(bs == boardState::PLAYER1) cout << '1';
             else if(bs == boardState::PLAYER2) cout << '2';
+            cout << ' ';
         }
         cout << endl;
     }
+    cout << "-------------\n";
+    cout << "1 2 3 4 5 6 7\n";
     cout << endl;
 }
