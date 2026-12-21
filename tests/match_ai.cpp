@@ -61,6 +61,6 @@ void test(int N, aiLevel l1, aiLevel l2) {
 
 int main() {
 
-    int N = 10;
+    int N = 20;
     test(N, aiLevel::GREEDY, aiLevel::MINIMAX);
 }

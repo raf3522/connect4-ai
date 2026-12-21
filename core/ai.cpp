@@ -167,6 +167,14 @@ int GameAi::scoringBoard(const Board &board, boardState playerNumber) {
         }
     }
 
+    boardState np = board.getNowPlayer();
+    for(int i = 0; i < Row; i++) {
+        for(int j = Col / 2; j <= (Col / 2) + 1; j++) {
+            if((np == boardState::PLAYER1 && board.getPiece(i, j) == boardState::PLAYER1) || (np == boardState::PLAYER2 && board.getPiece(i, j) == boardState::PLAYER2)) score += 3;
+            else if((np == boardState::PLAYER1 && board.getPiece(i, j) == boardState::PLAYER2) || (np == boardState::PLAYER1 && board.getPiece(i, j) == boardState::PLAYER2)) score -= 3;
+        }
+    }
+
     return score;
 }
 
