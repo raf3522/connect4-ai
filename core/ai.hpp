@@ -9,11 +9,15 @@ class GameAi {
     private:
         std::mt19937 mt;
         aiLevel Lvl;
+        int depth = 4; //ミニマックス法で探索する深さの決定に利用
         int random(const Board &board); //ランダムに選択
         int greedy(const Board &board); //1手先の最善手を選択
         int minimax(const Board &board); //ミニマックス法で選択
+        int scoringBoard(const Board &board, boardState playerNumber); //渡された盤面に点数をつける
+        int scoreDepth(const Board &board, boardState playerNumber, int d);
 
     public:
         GameAi(aiLevel l);
+        GameAi(aiLevel l, int d);
         int thinking(const Board &board); //レベルに応じて上記の思考法からいずれかを呼び出す
 };

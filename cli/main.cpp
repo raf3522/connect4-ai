@@ -8,7 +8,7 @@ void paintBoard(const Board &board);
 int main() {
 
     Board board;
-    GameAi ai(aiLevel::GREEDY);
+    GameAi ai(aiLevel::MINIMAX);
     while(board.getNowState() == gameState::PLAY){
 
         boardState np = board.getNowPlayer();

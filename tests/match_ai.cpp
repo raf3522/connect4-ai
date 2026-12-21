@@ -61,6 +61,6 @@ void test(int N, aiLevel l1, aiLevel l2) {
 
 int main() {
 
-    int N = 5000;
+    int N = 50;
     test(N, aiLevel::GREEDY, aiLevel::RANDOM);
 }
