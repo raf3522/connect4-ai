@@ -23,6 +23,7 @@ int GameAi::thinking(const Board &board) {
     if(mode == AiMode::RANDOM) return random(board);
     else if(mode == AiMode::GREEDY) return greedy(board);
     else if(mode == AiMode::MINIMAX) return minimax(board);
+    else if(mode == AiMode::ALPHABETA) return alphaBeta(board);
     else return -1;
 }
 
@@ -225,4 +226,58 @@ int GameAi::minimax(const Board &board) {
         int value = dist(mt);
         return pickCol[value]; 
     }      
+}
+
+int GameAi::scoreDepthAB(const Board &board, boardState playerNumber, int d, int alpha, int beta) {
+
+    if(d == 0 || board.getNowState() != gameState::PLAY) return scoringBoard(board, playerNumber); //任意の深さに到達かゲーム状態が終了しているのなら現状のボードを点数計算し返す．
+    boardState np = board.getNowPlayer();
+    
+    int score;
+    if(playerNumber == np) score = -1e9;
+    else score = 1e9;
+    for(int i = 0; i < Col; i++) {
+        Board nb = board;
+        if(!nb.checkFall(i)) continue;
+        nb.fallPiece(i);
+        int s = scoreDepthAB(nb, playerNumber, d - 1, alpha, beta);
+        if(np == playerNumber) {
+            score = max(s, score);
+            alpha = max(alpha, score);
+        }else {
+            score = min(s, score);
+            beta = min(beta, score);
+        }
+        if(alpha > beta) break;
+    }
+    return score;    
+}
+
+int GameAi::alphaBeta(const Board &board) {
+
+    int score = -1e9, alpha = -1e9, beta = 1e9;
+    vector<int> pickCol;
+    boardState pn = board.getNowPlayer();
+    for(int i = 0; i < Col; i++) {
+        if(!board.checkFall(i)) continue;
+        Board nb = board;
+        nb.fallPiece(i);
+        int s = scoreDepthAB(nb, pn, depth - 1, alpha, beta);
+        if(s > score) {
+            pickCol.clear();
+            score = s;
+            alpha = max(alpha, score);
+            pickCol.push_back(i);
+        }else if(s == score) {
+            pickCol.push_back(i);
+        }
+    }
+
+    int sz = pickCol.size();
+    if(sz == 0) return -1;
+    else {
+        uniform_int_distribution<int> dist(0, sz - 1);
+        int value = dist(mt);
+        return pickCol[value]; 
+    } 
 }

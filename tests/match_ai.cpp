@@ -16,7 +16,7 @@ void test(int N, AiMode l1, AiMode l2) {
 
     int n = N;
     vector<int> rep(3, 0);
-    GameAi ai1(l1, 2), ai2(l2, 4);
+    GameAi ai1(l1, 5), ai2(l2, 4);
     while(n--) {
         Board board;
         while(board.getNowState() == gameState::PLAY){
@@ -62,5 +62,5 @@ void test(int N, AiMode l1, AiMode l2) {
 int main() {
 
     int N = 1000; //試行回数
-    test(N, AiMode::MINIMAX, AiMode::MINIMAX);
+    test(N, AiMode::ALPHABETA, AiMode::GREEDY);
 }
