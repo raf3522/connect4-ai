@@ -2,13 +2,13 @@
 #include "board.hpp"
 #include <random>
 
-enum aiLevel{RANDOM, GREEDY, MINIMAX, ALPHABETA};
+enum AiMode{RANDOM, GREEDY, MINIMAX, ALPHABETA};
 
 class GameAi {
 
     private:
         std::mt19937 mt;
-        aiLevel Lvl;
+        AiMode mode;
         int depth = 4; //ミニマックス法で探索する深さの決定に利用
         int random(const Board &board); //ランダムに選択
         int greedy(const Board &board); //1手先の最善手を選択
@@ -17,7 +17,7 @@ class GameAi {
         int scoreDepth(const Board &board, boardState playerNumber, int d); //決められた深さまで探索
 
     public:
-        GameAi(aiLevel l);
-        GameAi(aiLevel l, int d);
+        GameAi(AiMode l);
+        GameAi(AiMode l, int d);
         int thinking(const Board &board); //レベルに応じて上記の思考法からいずれかを呼び出す
 };

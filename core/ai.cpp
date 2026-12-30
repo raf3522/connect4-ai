@@ -3,26 +3,26 @@
 #include <vector>
 using namespace std;
 
-GameAi::GameAi(aiLevel l) {
+GameAi::GameAi(AiMode l) {
  
     random_device rd;
     mt.seed(rd());
-    Lvl = l;
+    mode = l;
 }
 
-GameAi::GameAi(aiLevel l, int d) {
+GameAi::GameAi(AiMode l, int d) {
  
     random_device rd;
     mt.seed(rd());
-    Lvl = l;
+    mode = l;
     depth = d;
 }
 
 int GameAi::thinking(const Board &board) {
 
-    if(Lvl == aiLevel::RANDOM) return random(board);
-    else if(Lvl == aiLevel::GREEDY) return greedy(board);
-    else if(Lvl == aiLevel::MINIMAX) return minimax(board);
+    if(mode == AiMode::RANDOM) return random(board);
+    else if(mode == AiMode::GREEDY) return greedy(board);
+    else if(mode == AiMode::MINIMAX) return minimax(board);
     else return -1;
 }
 
@@ -84,51 +84,36 @@ int GameAi::greedy(const Board &board) {
     }
 }
 
-int scoringLen(boardState piece[4], boardState np) {
+int scoringLen(boardState piece[4], boardState pn) {
 
-    int s = 0;
-    //自分の連結評価
-    bool len3 = (piece[0] == np && piece[1] == np && piece[2] == np && piece[3] == boardState::EMPTY);
-    len3 = len3 || (piece[0] == boardState::EMPTY && piece[1] == np && piece[2] == np && piece[3] == np);
-    bool len2 = (piece[0] == np && piece[1] == np && piece[2] == boardState::EMPTY && piece[3] == boardState::EMPTY);
-    len2 = len2 || (piece[0] == np && piece[1] == boardState::EMPTY && piece[2] == boardState::EMPTY && piece[3] == np);
-    len2 = len2 || (piece[0] == boardState::EMPTY && piece[1] == boardState::EMPTY && piece[2] == np && piece[3] == np);
-    if(len3) {
-        s += 10;
-    }else if(len2) {
-        s += 3;
+    int cntMy = 0, cntEnemy = 0, cntEmp = 0;   
+    for(int i = 0; i < 4; i++) {
+        if(piece[i] == pn) cntMy++;
+        else if(piece[i] == boardState::EMPTY) cntEmp++;
+        else cntEnemy++;
     }
 
-    //敵側の連結評価
-    boardState ep;
-    if(np == boardState::PLAYER1) ep = boardState::PLAYER2;
-    else ep = boardState::PLAYER1;
-    bool len3_enemy = (piece[0] == ep && piece[1] == ep && piece[2] == ep && piece[3] == boardState::EMPTY);
-    len3_enemy = len3_enemy || (piece[0] == boardState::EMPTY && piece[1] == ep && piece[2] == ep && piece[3] == ep);
-    bool len2_enemy = (piece[0] == ep && piece[1] == ep && piece[2] == boardState::EMPTY && piece[3] == boardState::EMPTY);
-    len2_enemy = len2_enemy || (piece[0] == ep && piece[1] == boardState::EMPTY && piece[2] == boardState::EMPTY && piece[3] == ep);
-    len2_enemy = len2_enemy || (piece[0] == boardState::EMPTY && piece[1] == boardState::EMPTY && piece[2] == ep && piece[3] == ep);
-    if(len3_enemy) {
-        s -= 10;
-    }else if(len2_enemy) {
-        s -= 3;
-    }
-
-    return s;
+    //自分に有利なら加点，不利なら減点
+    if(cntMy == 3 && cntEmp == 1) return 10;
+    else if(cntMy == 2 && cntEmp == 2) return 3;
+    else if(cntEnemy == 3 && cntEmp == 1) return -10;
+    else if(cntEnemy ==2 && cntEmp == 2) return -3;
+    else return 0;
 }
 
 int GameAi::scoringBoard(const Board &board, boardState playerNumber) {
 
     int score = 0;
     //勝敗がついているなら巨大な数字
-    if((board.getNowState() == gameState::P1WIN) && (playerNumber == boardState::PLAYER1)) score += 10000;
-    else if((board.getNowState() == gameState::P2WIN) && (playerNumber == boardState::PLAYER2)) score += 10000;
-    else if((board.getNowState() == gameState::P1WIN) && (playerNumber == boardState::PLAYER2)) score -= 10000;
-    else if((board.getNowState() == gameState::P2WIN) && (playerNumber == boardState::PLAYER1)) score -= 10000;
+    if((board.getNowState() == gameState::P1WIN) && (playerNumber == boardState::PLAYER1)) return 10000;
+    else if((board.getNowState() == gameState::P2WIN) && (playerNumber == boardState::PLAYER2)) return 10000;
+    else if((board.getNowState() == gameState::P1WIN) && (playerNumber == boardState::PLAYER2)) return -10000;
+    else if((board.getNowState() == gameState::P2WIN) && (playerNumber == boardState::PLAYER1)) return -10000;
+    else if(board.getNowState() == gameState::DRAW) return 0;
 
     //行の連結評価
     for(int i = 0; i < Row; i++) {
-        for(int j = 0; j < 4; j++) {
+        for(int j = 0; j < Col - 3; j++) {
             boardState p[4] = {
                 board.getPiece(i, j),
                 board.getPiece(i, j + 1),
@@ -140,7 +125,7 @@ int GameAi::scoringBoard(const Board &board, boardState playerNumber) {
     }
     //列の連結評価
     for(int j = 0; j < Col; j++) {
-        for(int i = 0; i < 3; i++) {
+        for(int i = 0; i < Row - 3; i++) {
             boardState p[4] = {
                 board.getPiece(i, j),
                 board.getPiece(i + 1, j),
@@ -167,13 +152,13 @@ int GameAi::scoringBoard(const Board &board, boardState playerNumber) {
         }
     }
 
-    boardState np = board.getNowPlayer();
+    //中央への評価を少しつよめる
     for(int i = 0; i < Row; i++) {
-        for(int j = Col / 2; j <= (Col / 2) + 1; j++) {
-            if((np == boardState::PLAYER1 && board.getPiece(i, j) == boardState::PLAYER1) || (np == boardState::PLAYER2 && board.getPiece(i, j) == boardState::PLAYER2)) score += 3;
-            else if((np == boardState::PLAYER1 && board.getPiece(i, j) == boardState::PLAYER2) || (np == boardState::PLAYER1 && board.getPiece(i, j) == boardState::PLAYER2)) score -= 3;
-        }
+        boardState p = board.getPiece(i, Col / 2);
+        if(p == playerNumber) score += 3;
+        else if(p != boardState::EMPTY) score -= 3;
     }
+    
 
     return score;
 }
