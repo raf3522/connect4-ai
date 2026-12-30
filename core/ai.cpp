@@ -181,12 +181,10 @@ int GameAi::scoreDepth(const Board &board, boardState playerNumber, int d) {
     int score;
     if(playerNumber == np) score = -1e9;
     else score = 1e9;
-    int col = -1;
     for(auto nb : nextBoard) {
         int s = scoreDepth(nb.first, playerNumber, d - 1);
         if((np == playerNumber && s >= score) || (np != playerNumber && s <= score)) {
             score = s;
-            col = nb.second;
         }
     }
     return score;
@@ -207,14 +205,24 @@ int GameAi::minimax(const Board &board) {
     if(nextBoard.empty()) return -1;
     
     int score = -1e9;
-    int col = -1;
+    vector<int> pickCol;
     boardState pn = board.getNowPlayer();
     for(auto nb : nextBoard) {
         int s = scoreDepth(nb.first, pn, depth - 1);
         if(s > score) {
+            pickCol.clear();
             score = s;
-            col = nb.second;
+            pickCol.push_back(nb.second);
+        }else if(s == score) {
+            pickCol.push_back(nb.second);
         }
     }
-    return col;
+
+    int sz = pickCol.size();
+    if(sz == 0) return -1;
+    else {
+        uniform_int_distribution<int> dist(0, sz - 1);
+        int value = dist(mt);
+        return pickCol[value]; 
+    }      
 }
